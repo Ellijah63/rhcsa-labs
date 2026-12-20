@@ -1,0 +1,30 @@
+=== RHCSA (EX200) Lab: Users, Groups & Permissions ===
+Target Node: servera (connect with: ssh lab-a, elevate with sudo)
+
+1. Group & Users
+   - Create a supplementary group named `devops` with GID 4500.
+   - Create users `alice`, `bob`, and `carol`:
+     * `alice` and `bob` must belong to supplementary group `devops`.
+     * `carol` must NOT be in `devops` and must have a non-interactive shell (`/sbin/nologin`).
+     * Set `alice`'s password maximum age to 60 days and minimum age to 7 days.
+     * Set `bob`'s account to expire on 2027-06-30.
+
+2. Collaborative Directory
+   - Create `/srv/devops-share` owned by `root:devops`.
+   - Permissions must ensure:
+     * Members of `devops` can read, write, and enter the directory.
+     * Others have NO access.
+     * New files created inside inherit the `devops` group automatically (SGID).
+     * Users can only delete files they own inside the directory (Sticky Bit).
+
+3. Access Control Lists (ACLs)
+   - Copy `/etc/fstab` to `/srv/devops-share/fstab.acl`.
+   - Ensure owner is `root:devops` and base permissions are `0640`.
+   - Using ACLs, grant `carol` read-only (`r--`) access to `fstab.acl` without adding her to `devops`.
+   - Explicitly deny `bob` write (`w`) access to `fstab.acl` via ACL.
+
+4. Default `sudo` Privilege
+   - Configure a drop-in file `/etc/sudoers.d/devops-journal` allowing members of `devops` to run `/usr/bin/journalctl` without a password.
+   - Validate syntax with `visudo`.
+
+When finished, run: ./rhcsa-lab.sh verify users-groups-perms
