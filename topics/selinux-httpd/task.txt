@@ -1,0 +1,27 @@
+=== RHCSA (EX200) Lab: SELinux & firewalld (Web Server) ===
+Target Node: servera (connect with: ssh lab-a, elevate with sudo)
+Verification Host: fedora (p4) or serverb
+
+Scenario:
+The `httpd` service on `servera` is misconfigured and failing to start on a custom port while serving content from a non-standard directory. Fix the service without disabling SELinux or firewalld.
+
+Requirements:
+1. SELinux Enforcement Mode
+   - Ensure SELinux is currently in `Enforcing` mode and configured persistently in `/etc/selinux/config`.
+
+2. Custom DocumentRoot & File Context
+   - Web content lives at `/srv/web8088/index.html` (created by setup).
+   - Ensure `/srv/web8088` and its contents have a persistent SELinux file context rule (`httpd_sys_content_t`) so labels survive `restorecon`.
+   - Ensure the actual label on `/srv/web8088/index.html` is `httpd_sys_content_t`.
+
+3. Custom Port & firewalld
+   - Configure `httpd` to listen on TCP port `8088` (do NOT break `/etc/httpd/conf/httpd.conf`; setup placed a drop-in or updated the Listen directive).
+   - Allow TCP port `8088` in SELinux for HTTP (`http_port_t`).
+   - Allow TCP port `8088` permanently in `firewalld` and reload.
+
+4. SELinux Boolean & Service State
+   - Persistently enable the `httpd_can_network_connect` SELinux boolean.
+   - Ensure `httpd` is both enabled at boot and currently active/running.
+   - Verify `http://192.168.56.102:8088/` returns the expected page from your host (`p4`).
+
+When finished, run: ./rhcsa-lab.sh verify selinux-httpd

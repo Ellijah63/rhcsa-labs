@@ -10,3 +10,4 @@
 - **Harness:** `~/rhcsa-labs/rhcsa-lab.sh` with topic packs (`task.txt`, `setup.sh`, `verify.sh`, `reset.sh`)
 - **Workflow rule:** Keep scripts focused on RHEL 10.3 EX200 objectives; don't give solutions upfront unless asked.
 - [X] users-groups-perms
+- [X] selinux-httpd
