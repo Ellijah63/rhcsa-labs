@@ -1,0 +1,42 @@
+INCIDENT TICKET #INC-4092 — Internal Metrics Feed Unreachable
+Priority: P2
+Affected Systems: servera (192.168.56.102), serverb (192.168.56.103)
+Access: ssh lab-a (servera) / ssh lab-b (serverb), elevate with sudo
+
+Summary:
+After a maintenance window last night, the internal status endpoint on servera
+(`http://metrics.internal.lab:9090/status`) stopped responding to checks from
+serverb. The on-call engineer reverted a few things blindly before handing this
+off to you.
+
+Business Requirements:
+1. Interface & Addressing (NetworkManager)
+   - On `servera`, ensure the active Host-Only connection also holds the
+     persistent secondary IPv4 address `192.168.56.210/24` (do NOT remove
+     `192.168.56.102` or break SSH).
+   - On `serverb`, ensure the active Host-Only connection also holds the
+     persistent secondary IPv4 address `192.168.56.220/24` (do NOT remove
+     `192.168.56.103` or break SSH).
+   - Both addresses must persist across NetworkManager reloads/reboots.
+
+2. Local Name Resolution
+   - On both `servera` and `serverb`, configure local static hostname resolution
+     so `metrics.internal.lab` resolves to `192.168.56.210` and
+     `collector.internal.lab` resolves to `192.168.56.220`.
+
+3. Host Firewall Policy (`firewalld`)
+   - Keep `firewalld` active and enabled on both nodes.
+   - On `servera`, TCP port `9090` must ONLY be reachable from
+     `192.168.56.220/32` (configured persistently in `firewalld`). Do NOT open
+     `9090/tcp` to the entire network/zone.
+   - On `serverb`, ensure `http` or `9090/tcp` is NOT exposed publicly on the
+     default zone (this node is a client only).
+
+4. Service & End-to-End Verification
+   - A lightweight status daemon (`metrics-feed.service`) is already installed
+     on `servera` and configured to listen on `192.168.56.210:9090`.
+   - Ensure `metrics-feed.service` is enabled and running on `servera`.
+   - From `serverb`, sourcing from `192.168.56.220`,
+     `http://metrics.internal.lab:9090/status` must return `OK - INC-4092 RESOLVED`.
+
+When finished, run: ./rhcsa-lab.sh verify net-firewall-incident

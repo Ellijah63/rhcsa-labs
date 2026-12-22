@@ -9,5 +9,6 @@
   - `lab-a` / `lab-b` → `labbya` / `labbyb` (for solving labs with `sudo`)
 - **Harness:** `~/rhcsa-labs/rhcsa-lab.sh` with topic packs (`task.txt`, `setup.sh`, `verify.sh`, `reset.sh`)
 - **Workflow rule:** Keep scripts focused on RHEL 10.3 EX200 objectives; don't give solutions upfront unless asked.
-- [X] users-groups-perms
-- [X] selinux-httpd
+- [X] users-groups-perms 11 DEC 2026
+- [X] selinux-httpd 12 DEC 2026
+- [X] net-firewall-incident 12 DEC 2026
