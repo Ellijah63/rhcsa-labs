@@ -1,0 +1,47 @@
+INCIDENT TICKET #INC-5118 — Internal Status Dashboard Unreachable
+Severity: P2
+Affected Hosts:
+  - servera (192.168.56.102) — ssh lab-a
+  - serverb (192.168.56.103) — ssh lab-b
+
+Client Symptom:
+The client host (`serverb`) is unable to retrieve the status page at
+`http://status.corp.lab:8080/health`. Requests either hang/time out or return
+connection errors. The operations team confirms the backend application was
+recently deployed on `servera`, but no one verified the full network path
+between the two hosts.
+
+Components Involved:
+  - Client: `serverb` (must reach `http://status.corp.lab:8080/health`)
+  - Target Host: `servera`
+  - Service / Endpoint: `corp-status.service` (internal backend listener on `servera`)
+  - Firewall / Policy: `firewalld` on `servera` and `serverb`
+  - Name Resolution: local static resolution on `serverb`
+  - Network Layer: NetworkManager Host-Only connections (`enp0s8`) on both nodes
+
+Requirements:
+1. Addressing & Persistence
+   - Do NOT remove or alter `192.168.56.102/24` (`servera`) or `192.168.56.103/24` (`serverb`).
+   - `servera` must persistently hold secondary IPv4 address `192.168.56.230/24`
+     on its active Host-Only connection.
+   - `serverb` must persistently hold secondary IPv4 address `192.168.56.240/24`
+     on its active Host-Only connection.
+
+2. Name Resolution
+   - `serverb` must resolve `status.corp.lab` to `192.168.56.230`.
+
+3. Firewall & Access Control
+   - `firewalld` must remain active and enabled on both `servera` and `serverb`.
+   - On `servera`, TCP port `8080` must be accessible ONLY from `192.168.56.240/32`
+     (persisted across reloads). It must NOT be opened broadly to the zone.
+   - On `serverb`, TCP port `8080` must NOT be open in `firewalld`.
+
+4. Service Availability & End-to-End Test
+   - `corp-status.service` on `servera` must be enabled and active, serving on
+     `192.168.56.230:8080`.
+   - From `serverb` sourced from `192.168.56.240`,
+     `http://status.corp.lab:8080/health` must return `HEALTHY - INC-5118`.
+   - From `serverb` sourced from `192.168.56.103`, connecting to
+     `http://192.168.56.230:8080/health` must be blocked.
+
+When finished, run: rhcsa-lab verify net-proxy-outage
