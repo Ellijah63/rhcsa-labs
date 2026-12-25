@@ -1,0 +1,14 @@
+=== RHCSA (EX200) Simulation: User & Group Administration ===
+Target Node: servera (ssh lab-a, elevate with sudo)
+
+Requirements:
+1. Supplementary Group
+   - Create a group named `sysops` with GID `5100` (if it does not already exist).
+
+2. Users & Requirements
+   - Create 3 users: `claire`, `marcus`, and `derek`.
+   - `claire` and `marcus` must have `sysops` as a supplementary (additional) group.
+   - `derek` must NOT belong to `sysops` and must have a non-interactive login shell (`/sbin/nologin`).
+   - Set the password for all three users to `ExamPass2027!` (or leave `derek` non-interactive with no shell access).
+
+When finished, run: rhcsa-lab verify user-admin-sim
