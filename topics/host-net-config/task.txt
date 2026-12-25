@@ -1,0 +1,23 @@
+=== RHCSA (EX200) Simulation: Hostname, IP, Gateway & DNS ===
+Target Node: serverb (ssh lab-b, elevate with sudo)
+
+Configure your Host Name, IP Address, Gateway, and DNS on `serverb` so that
+every setting persists across reboots.
+
+Requirements:
+1. Host Name
+   - Set the static (and active) hostname to:
+     `station.domain40.example.com`
+
+2. IP Address, Gateway & DNS (on the active Host-Only connection `enp0s8`)
+   - Do NOT remove `192.168.56.103/24` (keep management SSH working).
+   - Add persistent IPv4 address: `172.24.40.40/24`
+   - Configure persistent IPv4 gateway: `172.24.40.1`
+   - Configure persistent IPv4 DNS server: `172.24.40.1`
+   - Ignore automatic DNS from DHCP if present (optional, ensure `172.24.40.1` is configured).
+
+3. Verification
+   - Ensure the changes are live (not just written to disk) and stored persistently
+     in NetworkManager / `/etc/hostname`.
+
+When finished, run: rhcsa-lab verify host-net-config

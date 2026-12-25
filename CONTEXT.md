@@ -14,3 +14,4 @@
 - [X] net-firewall-incident 21 DEC 2026
 - [X] net-proxy-outage 24 DEC 2026
 - [X] grub-root-reset 25 DEC 2026
+- [X] host-net-config 25 DEC 2026
