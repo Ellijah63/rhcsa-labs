@@ -1,0 +1,15 @@
+=== RHCSA (EX200) Simulation: Collaborative Directory (SGID) ===
+Target Node: servera (ssh lab-a, elevate with sudo)
+
+Requirements:
+1. Directory & Ownership
+   - Create a directory under `/home` named `/home/ops-team`.
+   - Its group owner must be `sysops` (ensure `sysops` exists; `setup.sh` ensures it is present).
+
+2. Permissions & Access Control
+   - Members of the `sysops` group must be able to read, write, and enter `/home/ops-team`.
+   - Other users (not owner, not in `sysops`) must have NO access at all.
+   - Any new file or subdirectory created inside `/home/ops-team` by a member of `sysops`
+     must automatically inherit the `sysops` group ownership.
+
+When finished, run: rhcsa-lab verify collab-dir-sim
