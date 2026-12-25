@@ -1,0 +1,25 @@
+INCIDENT TICKET #INC-6204 — Emergency Root Lockout Recovery
+Severity: P1
+Target Node: serverb (192.168.56.103)
+Access: VirtualBox VM Console ONLY (SSH key access has been temporarily revoked)
+
+Symptom:
+An automated compliance playbook rotated the `root` password on `serverb` to an
+unknown value and disabled SSH root login. The local console is stuck at the
+login prompt, and `sudo` access for `labbyb` has been revoked.
+
+Components Involved:
+  - Target Host: `serverb` (RHEL 10.3 Minimal)
+  - Bootloader: GRUB2 (VirtualBox console)
+  - Filesystem / Security: XFS root filesystem (`/sysroot`) and SELinux
+
+Requirements:
+1. Regain root access on `serverb` through the GRUB bootloader recovery
+   process (do NOT use snapshots to bypass the reset).
+2. Set the `root` password to: `ExamReset2027!`
+3. Ensure SELinux remains in `Enforcing` mode and file labels remain valid
+   after reboot.
+4. Restore full normal boot into `multi-user.target` so `root` can log in
+   both on the VirtualBox console and via SSH with the new password.
+
+When finished, run: rhcsa-lab verify grub-root-reset
