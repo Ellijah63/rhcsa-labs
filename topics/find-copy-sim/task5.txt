@@ -1,0 +1,13 @@
+=== RHCSA (EX200) Simulation: Locate & Copy Files by Owner ===
+Target Node: servera (ssh lab-a, elevate with sudo)
+
+Requirements:
+1. Ensure the target directory `/opt/audits` exists.
+2. Locate all regular files on the system owned by user `claire` (excluding virtual
+   filesystems like `/proc`, `/sys`, and files inside `/opt/audits` itself).
+3. Copy those files into `/opt/audits/`, preserving their attributes (ownership,
+   permissions, and timestamps) where possible.
+   - Note: `setup.sh` ensures user `claire` exists and seeds several files owned
+     by `claire` across different directories.
+
+When finished, run: rhcsa-lab verify find-copy-sim
