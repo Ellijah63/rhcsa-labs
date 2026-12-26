@@ -19,3 +19,4 @@
 - [X] collab-dir-sim 25 DEC 2026
 - [X] cron-schedule-sim 26 DEC 2026
 - [X] find-copy-sim 26 DEC 2026
+- [X] grep-filter-sim 26 DEC 2026

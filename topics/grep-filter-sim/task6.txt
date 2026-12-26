@@ -1,0 +1,11 @@
+=== RHCSA (EX200) Simulation: Filter Matching Lines from a File ===
+Target Node: servera (ssh lab-a, elevate with sudo)
+
+Requirements:
+1. Search `/etc/app-events.log` for all lines containing the exact string `CRITICAL`
+   (case-sensitive).
+2. Write the matching lines to `/tmp/critical-events.log`.
+3. Preserve the exact line order as they appear in `/etc/app-events.log` and do not
+   include any extra blank lines or line-number prefixes.
+
+When finished, run: rhcsa-lab verify grep-filter-sim
