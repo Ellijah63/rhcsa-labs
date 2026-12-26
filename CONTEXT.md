@@ -17,6 +17,6 @@
 - [X] host-net-config 25 DEC 2026
 - [X] user-admin-sim 25 DEC 2026
 - [X] collab-dir-sim 25 DEC 2026
-- [X] cron-schedule-sim 26 DEC 2026
-- [X] find-copy-sim 26 DEC 2026
+- [X] cron-schedule-sim 26 DEC 2026 (REDO)
+- [X] find-copy-sim 26 DEC 2026 (REDO)
 - [X] grep-filter-sim 26 DEC 2026
