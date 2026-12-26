@@ -1,0 +1,12 @@
+=== RHCSA (EX200) Simulation: Scheduled Tasks (cron) ===
+Target Node: servera (ssh lab-a, elevate with sudo)
+
+Requirements:
+1. Ensure the `crond` service is enabled and active on `servera`.
+2. Configure a daily cron job for user `labbya` (using `crontab -e` or `crontab -u labbya -e`):
+   - Schedule: every day at 09:45 (9:45 AM).
+   - Command: run `echo "daily check ok"` and append output to `/tmp/daily-check.log`
+     (or use `/usr/bin/echo`—either is accepted).
+3. Ensure the crontab entry is clean and active (not commented out).
+
+When finished, run: rhcsa-lab verify cron-schedule-sim
