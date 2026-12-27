@@ -1,0 +1,9 @@
+=== RHCSA (EX200) Simulation: Create User with Specific UID & Password ===
+Target Node: servera (ssh lab-a, elevate with sudo)
+
+Requirements:
+1. Create a user named `elena`.
+2. Set `elena`'s user ID (UID) to `4321`.
+3. Set `elena`'s login password to `Pass4321!`.
+
+When finished, run: rhcsa-lab verify user-uid-sim
