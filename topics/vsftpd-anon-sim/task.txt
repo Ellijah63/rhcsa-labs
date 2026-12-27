@@ -1,0 +1,18 @@
+=== RHCSA (EX200) Simulation: FTP Server (vsftpd) & Anonymous Download ===
+Target Node: serverb (ssh lab-b, elevate with sudo)
+Client Node: servera (for verifying remote download)
+
+Requirements:
+1. Install the `vsftpd` package on `serverb` (and `lftp` or `curl` on `servera`
+   if you want to test remotely).
+2. Configure `/etc/vsftpd/vsftpd.conf` so that:
+   - Anonymous FTP access is enabled (`anonymous_enable=YES`).
+   - Anonymous users can download files from `/var/ftp/pub/releases/`.
+   - Local users / anonymous write uploads are NOT required (keep read-only).
+3. Ensure `vsftpd` is enabled and running on boot.
+4. Configure `firewalld` permanently to allow FTP traffic (`ftp` service) and
+   reload the firewall.
+5. Verify that `servera` can anonymously download
+   `ftp://192.168.56.103/pub/releases/build-info.txt` (seeded by `setup.sh`).
+
+When finished, run: rhcsa-lab verify vsftpd-anon-sim

@@ -22,3 +22,4 @@
 - [X] grep-filter-sim 26 DEC 2026      TASK 006
 - [X] swap-part-sim 26 DEC 2026        TASK 007 [REDO]
 - [X] user-uid-sim 27 DEC 2026         TASK 008 
+- [X] ftp-exam-sim

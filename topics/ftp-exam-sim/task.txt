@@ -1,0 +1,28 @@
+=== RHCSA (EX200) Simulation: Offline Repo + Anonymous FTP (vsftpd) ===
+Content Server: servera (http://192.168.56.102/repo/)
+Target Node:    serverb (ssh lab-b, elevate with sudo)
+
+Note: Existing repositories on `serverb` have been disabled to simulate an
+offline exam environment.
+
+Requirements:
+1. Configure a DNF/YUM Repository on `serverb`
+   - Create a `.repo` file under `/etc/yum.repos.d/` (e.g., `exam-local.repo`)
+     pointing to the internal repository server at:
+     `http://192.168.56.102/repo/`
+   - Set `enabled=1` and `gpgcheck=0`.
+   - Verify with `dnf repolist` / `dnf makecache`.
+
+2. Install & Configure `vsftpd` on `serverb`
+   - Install `vsftpd` from the local repository you configured.
+   - Configure `/etc/vsftpd/vsftpd.conf` to enable anonymous downloads
+     (`anonymous_enable=YES`).
+   - Anonymous users must be able to download from `/var/ftp/pub/releases/`.
+   - Enable and start `vsftpd` so it persists across reboots.
+
+3. Firewall & Remote Verification
+   - Permanently allow the `ftp` service in `firewalld` on `serverb` and reload.
+   - Confirm `servera` can anonymously download:
+     `ftp://192.168.56.103/pub/releases/exam-manifest.txt`
+
+When finished, run: rhcsa-lab verify ftp-exam-sim
