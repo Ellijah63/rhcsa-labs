@@ -13,8 +13,8 @@
 - [X] selinux-httpd 21 DEC 2026
 - [X] net-firewall-incident 21 DEC 2026
 - [X] net-proxy-outage 24 DEC 2026
-- [X] grub-root-reset 25 DEC 2026
-- [X] host-net-config 25 DEC 2026      TASK 001
+- [X] grub-root-reset 25 DEC 2026      TASK 001
+- [X] host-net-config 25 DEC 2026      
 - [X] user-admin-sim 25 DEC 2026       TASK 002 
 - [X] collab-dir-sim 25 DEC 2026       TASK 003  
 - [X] cron-schedule-sim 26 DEC 2026    TASK 004 [REDO]
