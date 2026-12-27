@@ -1,0 +1,15 @@
+=== RHCSA (EX200) Simulation: Add Persistent Swap Space ===
+Target Node: serverb (ssh lab-b, elevate with sudo)
+
+Requirements:
+1. Inspect existing swap on `serverb` (`swapon --show`). Do NOT remove, disable,
+   or modify the original swap partition/LV.
+2. A blank 4 GiB disk has been staged for you at `/dev/loop0` (backed by a
+   persistent image). Create a **1.5 GiB** (1536 MiB) swap partition on `/dev/loop0`
+   (i.e. `/dev/loop0p1`).
+3. Format `/dev/loop0p1` as swap space.
+4. Activate `/dev/loop0p1` immediately so it appears in `swapon --show`.
+5. Configure `/etc/fstab` so that `/dev/loop0p1` is mounted automatically as swap
+   on boot (using either `/dev/loop0p1` or its `UUID=`).
+
+When finished, run: rhcsa-lab verify swap-part-sim
