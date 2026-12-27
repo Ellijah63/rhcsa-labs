@@ -14,10 +14,10 @@
 - [X] net-firewall-incident 21 DEC 2026
 - [X] net-proxy-outage 24 DEC 2026
 - [X] grub-root-reset 25 DEC 2026
-- [X] host-net-config 25 DEC 2026
-- [X] user-admin-sim 25 DEC 2026
-- [X] collab-dir-sim 25 DEC 2026
-- [X] cron-schedule-sim 26 DEC 2026     [REDO]
-- [X] find-copy-sim 26 DEC 2026         [REDO]
-- [X] grep-filter-sim 26 DEC 2026
-- [X] swap-part-sim 26 DEC 2026         [REDO]
+- [X] host-net-config 25 DEC 2026      TASK 001
+- [X] user-admin-sim 25 DEC 2026       TASK 002 
+- [X] collab-dir-sim 25 DEC 2026       TASK 003  
+- [X] cron-schedule-sim 26 DEC 2026    TASK 004 [REDO]
+- [X] find-copy-sim 26 DEC 2026        TASK 005 [REDO]
+- [X] grep-filter-sim 26 DEC 2026      TASK 006
+- [X] swap-part-sim 26 DEC 2026        TASK 007 [REDO]
