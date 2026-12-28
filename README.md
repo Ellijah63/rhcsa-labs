@@ -9,17 +9,18 @@
   - `lab-a` / `lab-b` → `labbya` / `labbyb` (for solving labs with `sudo`)
 - **Harness:** `~/rhcsa-labs/rhcsa-lab.sh` with topic packs (`task.txt`, `setup.sh`, `verify.sh`, `reset.sh`)
 - **Workflow rule:** Keep scripts focused on RHEL 10.3 EX200 objectives; don't give solutions upfront unless asked.
-- [X] users-groups-perms 20 DEC 2026
-- [X] selinux-httpd 21 DEC 2026
-- [X] net-firewall-incident 21 DEC 2026
-- [X] net-proxy-outage 24 DEC 2026
-- [X] grub-root-reset 25 DEC 2026      TASK 001
-- [X] host-net-config 25 DEC 2026      
-- [X] user-admin-sim 25 DEC 2026       TASK 002 
-- [X] collab-dir-sim 25 DEC 2026       TASK 003  
-- [X] cron-schedule-sim 26 DEC 2026    TASK 004 [REDO]
-- [X] find-copy-sim 26 DEC 2026        TASK 005 [REDO]
-- [X] grep-filter-sim 26 DEC 2026      TASK 006
-- [X] swap-part-sim 26 DEC 2026        TASK 007 [REDO]
-- [X] user-uid-sim 27 DEC 2026         TASK 008 
-- [X] ftp-exam-sim 27 DEC 2026         TASK 009 [REDO]
+- [X] users-groups-perms | 20 DEC 2026
+- [X] selinux-httpd | 21 DEC 2026
+- [X] net-firewall-incident | 21 DEC 2026
+- [X] net-proxy-outage | 24 DEC 2026
+- [X] grub-root-reset | 25 DEC 2026      TASK 001
+- [X] host-net-config | 25 DEC 2026      
+- [X] user-admin-sim | 25 DEC 2026       TASK 002 
+- [X] collab-dir-sim | 25 DEC 2026       TASK 003  
+- [X] cron-schedule-sim | 26 DEC 2026    TASK 004 [REDO]
+- [X] find-copy-sim | 26 DEC 2026        TASK 005 [REDO]
+- [X] grep-filter-sim | 26 DEC 2026      TASK 006
+- [X] swap-part-sim | 26 DEC 2026        TASK 007 [REDO]
+- [X] user-uid-sim | 27 DEC 2026         TASK 008 
+- [X] ftp-exam-sim | 27 DEC 2026 |      TASK 009 [REDO]
+- [X] httpd-vhost-sim | 27 DEC 2026 | TASK 010 [REDO]

@@ -1,0 +1,27 @@
+=== RHCSA (EX200) Simulation: HTTP Server & VirtualHost ===
+Content Server: servera (http://192.168.56.102/releases/landing.html)
+Target Node:    serverb (ssh lab-b, elevate with sudo)
+
+Requirements:
+1. Package & Service
+   - Ensure `httpd` is installed, enabled, and running on `serverb`.
+
+2. Download the Released Page
+   - Download `http://192.168.56.102/releases/landing.html` from `servera`.
+   - Save it as `/var/www/html/portal/index.html` on `serverb` (create the
+     directory if needed).
+   - Ensure permissions and SELinux contexts allow `httpd` to serve the file.
+
+3. VirtualHost Configuration
+   - Configure an Apache VirtualHost listening on port `80` for:
+     - `ServerName portal.lab.example.com`
+     - `DocumentRoot /var/www/html/portal`
+   - Do NOT modify or break any other host resolution; `/etc/hosts` entries
+     for `portal.lab.example.com -> 192.168.56.103` have been staged for you.
+
+4. Firewall & Remote Verification
+   - Permanently allow the `http` service in `firewalld` on `serverb` and reload.
+   - Verify that `servera` can reach `http://portal.lab.example.com` and receive
+     the downloaded page content.
+
+When finished, run: rhcsa-lab verify httpd-vhost-sim
