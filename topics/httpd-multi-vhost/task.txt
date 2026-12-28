@@ -1,0 +1,30 @@
+=== RHCSA Extension Lab: Multi-Site Apache VirtualHosts ===
+Target Node: serverb (ssh lab-b, elevate with sudo)
+Client Node: servera (for remote testing)
+
+Scenario:
+You are hosting two separate internal web applications on `serverb` over port 80
+so they can share the same IP address (192.168.56.103). The web team expects each
+site's content to live in its own isolated directory under `/srv/www/` and each
+site's Apache configuration to be managed as a separate drop-in file under
+`/etc/httpd/conf.d/` rather than editing the main `httpd.conf`. Make sure both
+sites survive a reboot, pass SELinux and firewall checks, and return the right
+content when requested by hostname from `servera`.
+
+Requirements:
+1. Ensure `httpd` is installed, enabled, and running on `serverb`.
+2. Create two isolated document roots:
+   - `/srv/www/docs/index.html` (seeded by `setup.sh` with `DOCS-SITE-OK`)
+   - `/srv/www/api/index.html`  (seeded by `setup.sh` with `API-SITE-OK`)
+3. Create two separate drop-in VirtualHost files under `/etc/httpd/conf.d/`:
+   - `docs.lab.example.com` -> `/srv/www/docs`
+   - `api.lab.example.com`  -> `/srv/www/api`
+   (Do NOT place these `<VirtualHost>` blocks in `/etc/httpd/conf/httpd.conf`.)
+4. Ensure permissions, SELinux file contexts (`httpd_sys_content_t`), and
+   `firewalld` (`http` service, permanent + runtime) allow remote access.
+5. Verify from `servera` that:
+   - `http://docs.lab.example.com/` returns `DOCS-SITE-OK`
+   - `http://api.lab.example.com/` returns `API-SITE-OK`
+   (`/etc/hosts` entries are already staged on both nodes.)
+
+When finished, run: rhcsa-lab verify httpd-multi-vhost

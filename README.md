@@ -24,3 +24,4 @@
 - [X] user-uid-sim 27 DEC 2026         TASK 008 
 - [X] ftp-exam-sim 27 DEC 2026         TASK 009 [REDO]
 - [X] httpd-vhost-sim 27 DEC 2026      TASK 010 [REDO]
+- [X] httpd-multi-vhost 28 DEC 2026
