@@ -1,0 +1,35 @@
+=== RHCSA (EX200) Simulation: Autofs Wildcard Home Directories ===
+NFS Server:  servera (192.168.56.102:/srv/netusers)
+Target Node: serverb (ssh lab-b, elevate with sudo)
+
+Scenario:
+Centralized home directories for directory users are exported over NFS from
+`servera` under `/srv/netusers`. Rather than mounting them permanently via
+`/etc/fstab`, you need to configure `serverb` so that whenever a user accesses
+`/netusers/<username>`, their matching NFS share from `servera` is mounted
+automatically on demand—and works generically for all users (`netuser10`,
+`netuser11`, or any future directory user) using a wildcard map. Ensure the
+service persists across reboots.
+
+Requirements:
+1. Package & Service
+   - Ensure `autofs` (and `nfs-utils` if needed) is installed on `serverb`.
+   - Enable and start the `autofs` service so it persists across reboots.
+
+2. Indirect Wildcard Map Configuration
+   - Configure a master map entry (either in `/etc/auto.master` or a drop-in
+     file such as `/etc/auto.master.d/netusers.autofs`) mapping:
+     `/netusers` -> `/etc/auto.netusers`
+   - In `/etc/auto.netusers`, add a wildcard entry using `*` and `&` so that
+     every subdirectory under `/netusers/` automatically mounts:
+     `192.168.56.102:/srv/netusers/&`
+     with appropriate options (e.g., `-rw,sync` or `-fstype=nfs4,rw,sync`).
+
+3. Verification
+   - Confirm accessing `/netusers/netuser10/.profile-marker` mounts the NFS
+     share automatically and exposes the marker file.
+   - Confirm accessing `/netusers/netuser11/.profile-marker` also works
+     automatically via the wildcard rule.
+   - Do NOT add static entries for `/netusers` in `/etc/fstab`.
+
+When finished, run: rhcsa-lab verify autofs-home-sim

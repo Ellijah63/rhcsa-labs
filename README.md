@@ -26,3 +26,4 @@
 - [X] httpd-vhost-sim 27 DEC 2026      TASK 010 [REDO]
 - [X] httpd-multi-vhost 28 DEC 2026
 - [X] ldap-auth-sim 29 DEC 2026        TASK 011 [TOPIC REMOVED FROM EXAM] [REDO]
+- [X] autofs-home-sim 29 DEC 2026      TASK 012 [REDO]
