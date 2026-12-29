@@ -1,0 +1,39 @@
+=== RHCSA (EX200) Simulation: LDAP Authentication via SSSD ===
+Directory / Cert Server: servera (192.168.56.102)
+Target Client Node:      serverb (ssh lab-b, elevate with sudo)
+
+Scenario:
+You need to join `serverb` to the lab's centralized LDAP authentication service
+running on `servera` so that directory user `ldapuser25` (password: `LabPass25!`)
+can authenticate using LDAP over TLS. The CA certificate required to trust the
+directory server is published over HTTP by `servera`. Home directories are not
+automatically created on login yet (you will handle `autofs` home directory
+mounting in a separate lab). Make sure `serverb` uses SSSD for identity and
+authentication lookups and that the configuration survives a reboot.
+
+Requirements:
+1. Packages & TLS Certificate
+   - Install `sssd`, `sssd-ldap`, `oddjob-mkhomedir` (optional), and `authselect`
+     if not already present on `serverb`.
+   - Download the CA certificate from:
+     `http://192.168.56.102/certs/lab-ca.crt`
+   - Place the certificate in `/etc/openldap/cacerts/lab-ca.crt` (or update the
+     system trust store with `update-ca-trust`) and reference it in your SSSD
+     configuration.
+
+2. SSSD Configuration (`/etc/sssd/sssd.conf`)
+   - Configure a domain (e.g., `[domain/lab.example.com]`) with:
+     - `id_provider = ldap`
+     - `auth_provider = ldap`
+     - `ldap_uri = ldap://192.168.56.102` (or `ldaps://...`)
+     - `ldap_search_base = dc=lab,dc=example,dc=com`
+     - `ldap_id_use_start_tls = True` (if using `ldap://` with StartTLS)
+     - `ldap_tls_cacert = /etc/openldap/cacerts/lab-ca.crt`
+   - Ensure `/etc/sssd/sssd.conf` has strict `0600` permissions owned by `root:root`.
+
+3. Authselect & Service Activation
+   - Activate the SSSD profile with `authselect select sssd --force`
+     (do NOT require `with-mkhomedir` since home dirs will be handled by autofs).
+   - Enable and start the `sssd` service.
+
+When finished, run: rhcsa-lab verify ldap-auth-sim
