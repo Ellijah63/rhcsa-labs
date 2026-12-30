@@ -1,0 +1,29 @@
+=== RHCSA (EX200) Simulation: Create VG (16M PE) & Extent-Based LV ===
+Target Node: serverb (ssh lab-b, elevate with sudo)
+
+Scenario:
+The storage team attached a new raw block device to `serverb` (check the loopback
+device path recorded in `/var/tmp/lvm-create.loop`). They need you to initialize
+it into LVM with a custom physical extent (PE) size of 16 MiB, carve out a
+logical volume sized strictly by extent count (50 extents = 800 MiB), format it
+as `ext4`, and mount it persistently at `/mnt/data` so it survives a reboot.
+
+Requirements:
+1. Physical Volume & Volume Group
+   - Locate the raw loopback device path inside `/var/tmp/lvm-create.loop`.
+   - Initialize it as an LVM physical volume (`pvcreate`).
+   - Create a volume group named `vg_data` with a physical extent size of `16M`
+     (`vgcreate -s 16M vg_data <device>`).
+
+2. Logical Volume
+   - Create a logical volume named `lv_app` inside `vg_data` using exactly `50`
+     extents (`lvcreate -l 50 -n lv_app vg_data`).
+   - Resulting size will be `50 × 16 MiB = 800 MiB`.
+
+3. Filesystem & Persistent Mount
+   - Format `/dev/vg_data/lv_app` as `ext4`.
+   - Mount it at `/mnt/data`.
+   - Add a persistent entry to `/etc/fstab` (using device path or UUID) and
+     verify with `sudo mount -a`.
+
+When finished, run: rhcsa-lab verify lvm-create-sim

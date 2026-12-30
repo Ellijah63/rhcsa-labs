@@ -29,3 +29,4 @@
 - [X] autofs-home-sim 29 DEC 2026      TASK 012 [REDO]
 - [X] chrony-ntp-sim 30 DEC 2026       TASK 013 [REDO]
 - [X] lvm-resize-sim 30 DEC 2026       TASK 014 [REDO]
+- [X] lvm-create-sim 30 DEC 2026       TASK 015 [REDO]
