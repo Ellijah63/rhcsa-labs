@@ -1,0 +1,25 @@
+=== RHCSA (EX200) Simulation: Extend Mounted Logical Volume ===
+Target Node: serverb (ssh lab-b, elevate with sudo)
+
+Scenario:
+An existing `ext4` logical volume named `lv_data` (in volume group
+`vg_storage`) is currently mounted at `/mnt/data` and holds active application
+data. Its current capacity (~190 MiB) is running low, and the storage team has
+asked you to expand it online to 300 MiB (acceptable range: 280 MiB to 320 MiB)
+without losing any existing files or unmounting the filesystem. Verify that both
+the logical volume and the mounted filesystem reflect the new size.
+
+Requirements:
+1. Resize the Logical Volume (`lv_data` in `vg_storage`)
+   - Extend `/dev/vg_storage/lv_data` to `300M` (must fall strictly between
+     `280 MiB` and `320 MiB`).
+   - Also resize the `ext4` filesystem inside it so the OS can use the new
+     space (you can do both in one step with `lvextend -r` / `--resizefs`, or
+     run `resize2fs` manually afterward).
+
+2. Data Integrity & Mount Persistence
+   - Keep `/mnt/data` mounted and intact with its existing file:
+     `/mnt/data/app-state.txt` (containing `LVM-DATA-INTACT-2027`).
+   - Confirm `df -h /mnt/data` shows the expanded filesystem size (~280–320 MiB).
+
+When finished, run: rhcsa-lab verify lvm-resize-sim
