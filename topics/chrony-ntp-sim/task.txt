@@ -1,0 +1,28 @@
+=== RHCSA (EX200) Simulation: System Time Synchronization (chrony) ===
+NTP Server:  servera (192.168.56.102)
+Target Node: serverb (ssh lab-b, elevate with sudo)
+
+Scenario:
+Because `serverb` sits in an isolated network without internet access, it can
+no longer reach external public NTP pools. The infrastructure team has deployed
+an internal NTP server on `servera` (192.168.56.102). Reconfigure `serverb` so
+that its system clock synchronizes strictly against `servera`, ensure the time
+service persists across reboots, and confirm active synchronization.
+
+Requirements:
+1. Package & Service
+   - Ensure `chrony` is installed on `serverb`.
+   - Ensure `chronyd` is enabled and active so it persists across reboots.
+
+2. NTP Source Configuration (`/etc/chrony.conf`)
+   - Comment out or remove any default `pool` or `server` entries pointing to
+     external hosts.
+   - Add `server 192.168.56.102 iburst` (or `pool 192.168.56.102 iburst`).
+   - Restart `chronyd` to apply the change.
+
+3. Verification
+   - Confirm `chronyc sources` lists `192.168.56.102` as the time source.
+   - Confirm `chronyc tracking` shows `Leap status : Normal` (synchronized) and
+     `Reference ID` pointing to `192.168.56.102` (or `servera`).
+
+When finished, run: rhcsa-lab verify chrony-ntp-sim
