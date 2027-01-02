@@ -1,0 +1,35 @@
+=== RHCSA (EX200) Simulation: Kernel Upgrade & Default Boot Selection ===
+Target Node: serverb (ssh lab-b, elevate with sudo)
+
+Scenario:
+You need to prepare `serverb` for a kernel upgrade while guaranteeing rollback
+safety. The operations team requires that when a newer kernel is installed, the
+existing kernel stays available in the boot menu (do NOT remove old kernels) and
+the default boot entry is explicitly managed via `grubby` so the system boots
+into the designated default kernel on restart. Additionally, DNF must be
+configured to retain at least 3 installed kernel versions.
+
+Requirements:
+1. Retain Old Kernels in DNF
+   - Ensure `/etc/dnf/dnf.conf` sets `installonly_limit=3` (or higher, >= 2)
+     so installing a new kernel keeps previous kernels available for rollback.
+
+2. Verify Available Kernels & Default Boot Entry
+   - List all currently installed kernel packages (`rpm -q kernel`) and all
+     GRUB boot entries (`sudo grubby --info=ALL`).
+   - Confirm the current default kernel with `sudo grubby --default-kernel`.
+   - Record the full path of the current default kernel (e.g., `/boot/vmlinuz-...`)
+     into `/var/tmp/default-kernel.txt`.
+
+3. Configure Boot Timeout & GRUB2 Default Entry
+   - Ensure `/etc/default/grub` has `GRUB_TIMEOUT` set to `5` (or higher, so an
+     operator has time to pick the old kernel from the boot menu on rollback).
+   - Ensure the default kernel is explicitly set using `grubby --set-default=<kernel-path>`.
+   - Regenerate the GRUB2 configuration if you edited `/etc/default/grub`
+     (`sudo grub2-mkconfig -o /boot/grub2/grub.cfg`).
+
+4. Rollback Safety Check
+   - Confirm `rpm -q kernel` still shows the currently running kernel (`uname -r`)
+     installed on the system.
+
+When finished, run: rhcsa-lab verify kernel-upgrade-sim
