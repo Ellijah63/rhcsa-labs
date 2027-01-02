@@ -1,0 +1,30 @@
+=== RHCSA (EX200) Simulation: Download ISO via FTP & Persistent Loop Mount ===
+FTP Server:  servera (192.168.56.102)
+Target Node: serverb (ssh lab-b, elevate with sudo)
+
+Scenario:
+An installation team has published a bootable ISO image on the internal anonymous
+FTP server (`ftp://192.168.56.102/pub/boot.iso`). They need it staged locally
+under `/root/boot.iso` on `serverb` and mounted read-only at `/media/cdrom` via
+a loop device. The mount must persist across reboots so the image contents are
+available automatically whenever `serverb` starts.
+
+Requirements:
+1. Download the ISO
+   - Download `ftp://192.168.56.102/pub/boot.iso` to `/root/boot.iso` on
+     `serverb` (e.g., using `curl`, `wget`, or `lftp`).
+   - Confirm `/root/boot.iso` exists and is a non-empty ISO9660 image.
+
+2. Mount Point & Immediate Mount
+   - Create `/media/cdrom` if it does not already exist.
+   - Mount `/root/boot.iso` at `/media/cdrom` as `iso9660` using the `loop`
+     option (and `ro` / `defaults`).
+
+3. Boot Persistence (`/etc/fstab`)
+   - Add a persistent entry to `/etc/fstab`:
+     `/root/boot.iso  /media/cdrom  iso9660  loop,ro,defaults  0 0`
+   - Run `sudo systemctl daemon-reload` and verify with `sudo mount -a`.
+   - Confirm `/media/cdrom/README.txt` is readable and contains
+     `BOOT-ISO-VERIFIED-2027`.
+
+When finished, run: rhcsa-lab verify iso-mount-sim

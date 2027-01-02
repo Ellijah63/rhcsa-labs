@@ -33,3 +33,4 @@
 - [X] kernel-upgrade-sim 01 JAN 2027   TASK 016 [REDO]
 - [X] ext4-part-sim 01 JAN 2027        TASK 017
 - [X] lvm-share-sim 01 JAN 2027        TASK 018 [REDO]
+- [X] iso-mount-sim 01 JAN 2027        TASK 019 [REDO]
