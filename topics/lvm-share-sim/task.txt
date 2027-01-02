@@ -1,0 +1,30 @@
+=== RHCSA (EX200) Simulation: Create VG (8M PE) & Extent-Based LV (lvshare) ===
+Target Node: serverb (ssh lab-b, elevate with sudo)
+
+Scenario:
+A new 1 GiB raw block device has been attached to `serverb` (check the loopback
+device path recorded in `/var/tmp/lvm-share.loop`). The storage team needs you
+to initialize it into LVM with a custom physical extent (PE) size of 8 MiB,
+carve out a logical volume named `lvshare` sized by extent count (50 extents =
+400 MiB, acceptable floating range: 380 MiB to 400 MiB), format it as `ext4`,
+and mount it persistently at `/mnt/data` so it comes up automatically at boot.
+
+Requirements:
+1. Physical Volume & Volume Group
+   - Locate the raw loopback device path inside `/var/tmp/lvm-share.loop`.
+   - Initialize it as an LVM physical volume (`pvcreate`).
+   - Create a volume group (e.g., `vgshare`) with a physical extent size of `8M`
+     (`vgcreate -s 8M vgshare <device>`).
+
+2. Logical Volume (`lvshare`)
+   - Create a logical volume named `lvshare` inside `vgshare` using exactly
+     `50` extents (`lvcreate -l 50 -n lvshare vgshare`).
+   - Resulting size should fall within `380 MiB` to `400 MiB` (`50 × 8 MiB = 400 MiB`).
+
+3. Filesystem & Persistent Mount
+   - Format `/dev/vgshare/lvshare` as `ext4`.
+   - Create `/mnt/data` if it does not exist and mount the logical volume there.
+   - Add a persistent `ext4` entry to `/etc/fstab` (using device path or UUID).
+   - Run `sudo systemctl daemon-reload` and verify with `sudo mount -a`.
+
+When finished, run: rhcsa-lab verify lvm-share-sim

@@ -32,3 +32,4 @@
 - [X] lvm-create-sim 30 DEC 2026       TASK 015 [REDO]
 - [X] kernel-upgrade-sim 01 JAN 2027   TASK 016 [REDO]
 - [X] ext4-part-sim 01 JAN 2027        TASK 017
+- [X] lvm-share-sim 01 JAN 2027        TASK 018 [REDO]
