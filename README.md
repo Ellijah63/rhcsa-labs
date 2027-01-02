@@ -34,3 +34,4 @@
 - [X] ext4-part-sim 01 JAN 2027        TASK 017
 - [X] lvm-share-sim 01 JAN 2027        TASK 018 [REDO]
 - [X] iso-mount-sim 01 JAN 2027        TASK 019 [REDO]
+- [X] admin-gid-sim 02 JAN 2027        TASK 020

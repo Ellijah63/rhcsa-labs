@@ -1,0 +1,21 @@
+=== RHCSA (EX200) Simulation: Add Group 'admin' with GID 600 ===
+Target Node: serverb (ssh lab-b, elevate with sudo)
+
+Scenario:
+The security and operations team is standardizing POSIX group identifiers across
+the fleet before deploying shared application directories. On `serverb`, you need
+to create a new local group named `admin` and assign it an explicit group ID
+(GID) of `600` (note that `600` sits below the standard default `GID_MIN` of
+1000, which is valid when specified explicitly). Ensure the group is registered
+cleanly in `/etc/group` and resolvable through NSS.
+
+Requirements:
+1. Create the Group
+   - Add a local group named `admin` with GID `600` (e.g., `groupadd -g 600 admin`).
+   - Do not modify or remove any existing system groups or users.
+
+2. Verification
+   - Confirm `getent group admin` returns `admin:x:600:`.
+   - Confirm `/etc/group` contains an entry for `admin` mapped to GID `600`.
+
+When finished, run: rhcsa-lab verify admin-gid-sim
